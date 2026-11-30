@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Blossom.Engine.Tests/Blossom.Engine.Tests.csproj" />
+  <Project Path="Blossom.Engine/Blossom.Engine.csproj" />
+  <Project Path="Blossom.Sfml/Blossom.Sfml.csproj" />
+</Solution>

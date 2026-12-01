@@ -26,7 +26,7 @@ namespace Blossom.Sfml
         public override int Width => (int)DefaultWidth;
         public override int Height => (int)DefaultHeight;
 
-        protected override void OpenNativeWindow()
+        protected override void OpenCore()
         {
             var mode = new SFML.Window.VideoMode((DefaultWidth, DefaultHeight));
             sfmlRenderWindow = new SFML.Graphics.RenderWindow(mode, Title);
@@ -41,7 +41,7 @@ namespace Blossom.Sfml
             base.RequestClose();
         }
 
-        protected override void CloseNativeWindow()
+        protected override void CloseCore()
         {
             if (sfmlRenderWindow == null)
                 return;

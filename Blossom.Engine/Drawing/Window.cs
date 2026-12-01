@@ -23,7 +23,7 @@ namespace Blossom.Engine.Drawing
             if (IsOpen)
                 return;
 
-            OpenNativeWindow();
+            OpenCore();
             IsOpen = true;
             OpenedEventHandler?.Invoke(this, new WindowOpenedEventArgs());
         }
@@ -42,7 +42,7 @@ namespace Blossom.Engine.Drawing
             if (!IsOpen)
                 return;
 
-            CloseNativeWindow();
+            CloseCore();
             IsOpen = false;
             ClosedEventHandler?.Invoke(this, new WindowClosedEventArgs());
         }
@@ -50,12 +50,12 @@ namespace Blossom.Engine.Drawing
         /// <summary>
         /// Create the backend's native window. Only called while the window is closed.
         /// </summary>
-        protected abstract void OpenNativeWindow();
+        protected abstract void OpenCore();
 
         /// <summary>
         /// Destroy the backend's native window. Only called while the window is open.
         /// </summary>
-        protected abstract void CloseNativeWindow();
+        protected abstract void CloseCore();
 
         public abstract void Display();
         public abstract void Clear(Color color);

@@ -16,7 +16,7 @@ namespace Blossom.Engine.Tests
             window.Open();
 
             Assert.True(window.IsOpen);
-            Assert.Equal(1, window.OpenNativeWindowCount);
+            Assert.Equal(1, window.OpenCoreCount);
             Assert.Equal(1, opened);
         }
 
@@ -32,7 +32,7 @@ namespace Blossom.Engine.Tests
             window.Close();
 
             Assert.False(window.IsOpen);
-            Assert.Equal(1, window.CloseNativeWindowCount);
+            Assert.Equal(1, window.CloseCoreCount);
             Assert.Equal(1, closed);
         }
 
@@ -45,7 +45,7 @@ namespace Blossom.Engine.Tests
 
             window.Close();
 
-            Assert.Equal(0, window.CloseNativeWindowCount);
+            Assert.Equal(0, window.CloseCoreCount);
             Assert.Equal(0, closed);
         }
 
@@ -63,7 +63,7 @@ namespace Blossom.Engine.Tests
             window.Open();
             window.Close();
 
-            Assert.Equal(1, window.CloseNativeWindowCount);
+            Assert.Equal(1, window.CloseCoreCount);
             Assert.Equal(1, closed);
         }
 
@@ -77,20 +77,20 @@ namespace Blossom.Engine.Tests
             window.Open();
 
             Assert.True(window.IsOpen);
-            Assert.Equal(2, window.OpenNativeWindowCount);
+            Assert.Equal(2, window.OpenCoreCount);
         }
 
         private class CountingWindow : Window
         {
-            public int OpenNativeWindowCount { get; private set; }
-            public int CloseNativeWindowCount { get; private set; }
+            public int OpenCoreCount { get; private set; }
+            public int CloseCoreCount { get; private set; }
 
             public override string Title { get; set; } = "";
             public override int Width => 0;
             public override int Height => 0;
 
-            protected override void OpenNativeWindow() => OpenNativeWindowCount++;
-            protected override void CloseNativeWindow() => CloseNativeWindowCount++;
+            protected override void OpenCore() => OpenCoreCount++;
+            protected override void CloseCore() => CloseCoreCount++;
 
             public override void Display() { }
             public override void Clear(Color color) { }

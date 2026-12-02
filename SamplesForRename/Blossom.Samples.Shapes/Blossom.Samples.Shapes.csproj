@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Shared settings live in samples/Directory.Build.props. -->
+
+</Project>

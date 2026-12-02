@@ -61,7 +61,6 @@ namespace Blossom.Engine.Drawing
         /// </summary>
         protected abstract void ImplClose();
 
-
         public abstract void Display();
         public abstract void Clear(Color color);
 

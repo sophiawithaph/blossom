@@ -23,18 +23,22 @@ namespace Blossom.Engine.Drawing
             if (IsOpen)
                 return;
 
-            OpenCore();
+            ImplOpen();
             IsOpen = true;
             OpenedEventHandler?.Invoke(this, new WindowOpenedEventArgs());
         }
 
-        public virtual void RequestClose()
+        /// <summary>
+        /// Call this when the user tries to close the window, e.g. presses the cross in the corner.
+        /// It invokes a CloseRequestedEventHandler which triggers the Application to try and quit.
+        /// </summary>
+        protected void InvokeCloseRequested()
         {
             CloseRequestedEventHandler?.Invoke(this, new WindowCloseRequestedEventArgs());
         }
 
         /// <summary>
-        /// Close the window. Does nothing if the window is already closed,
+        /// Closes the window. Does nothing if the window is already closed,
         /// so ClosedEventHandler is raised at most once per Open.
         /// </summary>
         public void Close()
@@ -42,20 +46,21 @@ namespace Blossom.Engine.Drawing
             if (!IsOpen)
                 return;
 
-            CloseCore();
+            ImplClose();
             IsOpen = false;
             ClosedEventHandler?.Invoke(this, new WindowClosedEventArgs());
         }
 
         /// <summary>
-        /// Create the backend's native window. Only called while the window is closed.
+        /// Protected implementation for opening the window.
         /// </summary>
-        protected abstract void OpenCore();
+        protected abstract void ImplOpen();
 
         /// <summary>
-        /// Destroy the backend's native window. Only called while the window is open.
+        /// Protected implementation for closing the window.
         /// </summary>
-        protected abstract void CloseCore();
+        protected abstract void ImplClose();
+
 
         public abstract void Display();
         public abstract void Clear(Color color);

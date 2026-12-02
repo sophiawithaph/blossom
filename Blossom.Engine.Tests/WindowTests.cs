@@ -89,8 +89,8 @@ namespace Blossom.Engine.Tests
             public override int Width => 0;
             public override int Height => 0;
 
-            protected override void OpenCore() => OpenCoreCount++;
-            protected override void CloseCore() => CloseCoreCount++;
+            protected override void ImplOpen() => OpenCoreCount++;
+            protected override void ImplClose() => CloseCoreCount++;
 
             public override void Display() { }
             public override void Clear(Color color) { }

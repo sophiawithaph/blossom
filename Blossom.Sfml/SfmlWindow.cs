@@ -26,27 +26,20 @@ namespace Blossom.Sfml
         public override int Width => (int)DefaultWidth;
         public override int Height => (int)DefaultHeight;
 
-        protected override void OpenCore()
+        protected override void ImplOpen()
         {
             var mode = new SFML.Window.VideoMode((DefaultWidth, DefaultHeight));
             sfmlRenderWindow = new SFML.Graphics.RenderWindow(mode, Title);
-            sfmlRenderWindow.KeyPressed += OnSfmlRenderWindowKeyPressed;
             sfmlRenderWindow.Closed += OnSfmlRenderWindowClosed;
             sfmlRenderWindow.Resized += OnSfmlRenderWindowResized;
             sfmlRenderWindow.SetFramerateLimit(60); // TODO: Allow the user to set their own framerate limit.
         }
 
-        public override void RequestClose()
-        {
-            base.RequestClose();
-        }
-
-        protected override void CloseCore()
+        protected override void ImplClose()
         {
             if (sfmlRenderWindow == null)
                 return;
 
-            sfmlRenderWindow.KeyPressed -= OnSfmlRenderWindowKeyPressed;
             sfmlRenderWindow.Closed -= OnSfmlRenderWindowClosed;
             sfmlRenderWindow.Resized -= OnSfmlRenderWindowResized;
             sfmlRenderWindow.Close();
@@ -119,13 +112,7 @@ namespace Blossom.Sfml
             sfmlRenderWindow.Draw(sfmlSprite);
         }
 
-        private void OnSfmlRenderWindowKeyPressed(object? sender, SFML.Window.KeyEventArgs e)
-        {
-            if (e.Code == SFML.Window.Keyboard.Key.Escape)
-                RequestClose();
-        }
-
-        private void OnSfmlRenderWindowClosed(object? sender, EventArgs e) => RequestClose();
+        private void OnSfmlRenderWindowClosed(object? sender, EventArgs e) => InvokeCloseRequested();
 
         /// <summary>
         /// Keep the logical resolution and its aspect ratio when the window is resized,

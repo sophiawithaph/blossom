@@ -23,7 +23,7 @@ namespace Blossom.Engine.Tests.Dummies
             OpenedEventHandler?.Invoke(this, new WindowOpenedEventArgs());
         }
 
-        public void RequestClose() =>
+        public void InvokeWindowCloseRequested() =>
             CloseRequestedEventHandler?.Invoke(this, new WindowCloseRequestedEventArgs());
 
         public void Close()

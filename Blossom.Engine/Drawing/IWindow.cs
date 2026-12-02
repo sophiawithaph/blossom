@@ -16,8 +16,6 @@
         int Height { get; }
 
         void Open();
-
-        void RequestClose();
         void Close();
 
         void Display();

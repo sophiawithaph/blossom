@@ -6,7 +6,7 @@ namespace Blossom.Engine
 {
     public class Application
     {
-        public FrameTargetOptions FrameTargetOptions { get; set; } = new(30, 240);
+        public FrameTargetOptions FrameTargetOptions { get; set; } = new(30, 60);
 
         private readonly InternalFrameContext internalFrameContext;
         private InternalFrameContext? manualFrameContext = null;
@@ -29,7 +29,7 @@ namespace Blossom.Engine
 
             internalDrawContext = new InternalDrawContext(window);
 
-            this.window.CloseRequestedEventHandler += OnCloseRequestedEventHandler;
+            this.window.CloseRequestedEventHandler += OnWindowCloseRequested;
 
             internalFrameContext = new InternalFrameContext
             {
@@ -40,22 +40,6 @@ namespace Blossom.Engine
 
             FrameTargetOptions.FloorChangedEventHandler += OnFrameTargetOptionsFloorChanged;
             FrameTargetOptions.TargetChangedEventHandler += OnFrameTargetOptionsTargetChanged;
-        }
-
-        private void OnFrameTargetOptionsFloorChanged(object? sender, FrameTargetOptionsFloorChangedEventArgs e)
-        {
-            
-        }
-
-        private void OnFrameTargetOptionsTargetChanged(object? sender, FrameTargetOptionsTargetChangedEventArgs e)
-        {
-            ApplyFrameTarget();
-        }
-
-        private void ApplyFrameTarget()
-        {
-            if (window.HandlesFrameTarget)
-                window.TrySetFrameTarget(FrameTargetOptions.Target);
         }
 
         /// <summary>
@@ -82,7 +66,7 @@ namespace Blossom.Engine
             }
 
             window.Close();
-            window.CloseRequestedEventHandler -= OnCloseRequestedEventHandler;
+            window.CloseRequestedEventHandler -= OnWindowCloseRequested;
         }
 
         /// <summary>
@@ -145,9 +129,25 @@ namespace Blossom.Engine
             node.Children.ForEach(DrawNodesRecursive);
         }
 
-        private void OnCloseRequestedEventHandler(object? sender, WindowCloseRequestedEventArgs e)
+        private void OnWindowCloseRequested(object? sender, WindowCloseRequestedEventArgs e)
         {
             Quit();
+        }
+
+        private void OnFrameTargetOptionsFloorChanged(object? sender, FrameTargetOptionsFloorChangedEventArgs e)
+        {
+
+        }
+
+        private void OnFrameTargetOptionsTargetChanged(object? sender, FrameTargetOptionsTargetChangedEventArgs e)
+        {
+            ApplyFrameTarget();
+        }
+
+        private void ApplyFrameTarget()
+        {
+            if (window.HandlesFrameTarget)
+                window.TrySetFrameTarget(FrameTargetOptions.Target);
         }
     }
 }

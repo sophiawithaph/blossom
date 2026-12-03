@@ -152,5 +152,19 @@ namespace Blossom.Sfml
 
             //sfmlRenderWindow.SetView(view);
         }
+
+        public override bool HandlesFrameTarget => true;
+
+        public override bool TrySetFrameTarget(int target)
+        {
+            if (target <= 0)
+                throw new InvalidOperationException();
+
+            if (sfmlRenderWindow == null)
+                return false;
+
+            sfmlRenderWindow.SetFramerateLimit((uint)target);
+            return true;
+        }
     }
 }

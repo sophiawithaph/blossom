@@ -20,5 +20,8 @@
 
         void Display();
         void Clear(Color color);
+
+        bool HandlesFrameTarget { get; }
+        bool TrySetFrameTarget(int target);
     }
 }

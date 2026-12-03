@@ -15,6 +15,8 @@ namespace Blossom.Engine.Drawing
         public abstract int Width { get; }
         public abstract int Height { get; }
 
+        public virtual bool HandlesFrameTarget => false;
+
         /// <summary>
         /// Open the window. Does nothing if the window is already open.
         /// </summary>
@@ -67,5 +69,10 @@ namespace Blossom.Engine.Drawing
         public abstract void Draw(CircleDrawable circle);
         public abstract void Draw(RectangleDrawable rectangle);
         public abstract void Draw(SpriteDrawable sprite);
+
+        public virtual bool TrySetFrameTarget(int target)
+        {
+            return false;
+        }
     }
 }

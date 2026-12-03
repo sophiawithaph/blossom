@@ -6,6 +6,8 @@ namespace Blossom.Engine
 {
     public class Application
     {
+        public FrameTargetOptions FrameTargetOptions { get; set; } = new(30, 240);
+
         private readonly InternalFrameContext internalFrameContext;
         private InternalFrameContext? manualFrameContext = null;
         
@@ -35,6 +37,25 @@ namespace Blossom.Engine
                 InternalScreen = screen,
                 InternalKeyboard = keyboard,
             };
+
+            FrameTargetOptions.FloorChangedEventHandler += OnFrameTargetOptionsFloorChanged;
+            FrameTargetOptions.TargetChangedEventHandler += OnFrameTargetOptionsTargetChanged;
+        }
+
+        private void OnFrameTargetOptionsFloorChanged(object? sender, FrameTargetOptionsFloorChangedEventArgs e)
+        {
+            
+        }
+
+        private void OnFrameTargetOptionsTargetChanged(object? sender, FrameTargetOptionsTargetChangedEventArgs e)
+        {
+            ApplyFrameTarget();
+        }
+
+        private void ApplyFrameTarget()
+        {
+            if (window.HandlesFrameTarget)
+                window.TrySetFrameTarget(FrameTargetOptions.Target);
         }
 
         /// <summary>
@@ -44,6 +65,7 @@ namespace Blossom.Engine
         public void Run()
         {
             window.Open();
+            ApplyFrameTarget();
 
             var frameStopwatch = Stopwatch.StartNew();
 

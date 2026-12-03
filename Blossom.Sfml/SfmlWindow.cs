@@ -99,6 +99,11 @@ namespace Blossom.Sfml
             if (sfmlRenderWindow == null)
                 throw new InvalidOperationException();
 
+            // We do not throw an error here because treat null texture as not having anything to draw.
+            // The draw was technically successful because we drew what was defined... nothing...
+            if (sprite.Texture == null)
+                return;
+
             // TODO: Build a cache of textures rather than recreating a new one every draw.
             // Could be some kind of Texture.Load, Texture.Unload logic rather than constructors.
             // That way developers can remove textures from the global texture cache at will.
@@ -120,29 +125,32 @@ namespace Blossom.Sfml
         /// </summary>
         private void OnSfmlRenderWindowResized(object? sender, SFML.Window.SizeEventArgs e)
         {
-            if (sfmlRenderWindow == null || e.Size.X == 0 || e.Size.Y == 0)
-                return;
+            // TODO: Review this resize logic.
+            // Also it probably shouldn't be in the implementation.
 
-            var logicalAspect = (float)DefaultWidth / DefaultHeight;
-            var windowAspect = (float)e.Size.X / e.Size.Y;
+            //if (sfmlRenderWindow == null || e.Size.X == 0 || e.Size.Y == 0)
+            //    return;
 
-            // Viewport is in fractions of the window (0 to 1).
-            float viewportWidth = 1f, viewportHeight = 1f;
-            if (windowAspect > logicalAspect)
-                viewportWidth = logicalAspect / windowAspect;   // Too wide: bars left and right.
-            else
-                viewportHeight = windowAspect / logicalAspect;  // Too tall: bars top and bottom.
+            //var logicalAspect = (float)DefaultWidth / DefaultHeight;
+            //var windowAspect = (float)e.Size.X / e.Size.Y;
 
-            var view = new SFML.Graphics.View(new SFML.Graphics.FloatRect(
-                new SFML.System.Vector2f(0, 0),
-                new SFML.System.Vector2f(DefaultWidth, DefaultHeight)))
-            {
-                Viewport = new SFML.Graphics.FloatRect(
-                    new SFML.System.Vector2f((1f - viewportWidth) / 2f, (1f - viewportHeight) / 2f),
-                    new SFML.System.Vector2f(viewportWidth, viewportHeight)),
-            };
+            //// Viewport is in fractions of the window (0 to 1).
+            //float viewportWidth = 1f, viewportHeight = 1f;
+            //if (windowAspect > logicalAspect)
+            //    viewportWidth = logicalAspect / windowAspect;   // Too wide: bars left and right.
+            //else
+            //    viewportHeight = windowAspect / logicalAspect;  // Too tall: bars top and bottom.
 
-            sfmlRenderWindow.SetView(view);
+            //var view = new SFML.Graphics.View(new SFML.Graphics.FloatRect(
+            //    new SFML.System.Vector2f(0, 0),
+            //    new SFML.System.Vector2f(DefaultWidth, DefaultHeight)))
+            //{
+            //    Viewport = new SFML.Graphics.FloatRect(
+            //        new SFML.System.Vector2f((1f - viewportWidth) / 2f, (1f - viewportHeight) / 2f),
+            //        new SFML.System.Vector2f(viewportWidth, viewportHeight)),
+            //};
+
+            //sfmlRenderWindow.SetView(view);
         }
     }
 }

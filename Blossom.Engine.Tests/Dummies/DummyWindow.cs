@@ -36,10 +36,18 @@ namespace Blossom.Engine.Tests.Dummies
         }
 
         public void Clear(Color color) { }
+
         public void Display() { }
 
         public void Draw(CircleDrawable circle) { }
         public void Draw(RectangleDrawable rectangle) { }
         public void Draw(SpriteDrawable sprite) { }
+        
+        public bool HandlesFrameTarget { get; } = false;
+        
+        public bool TrySetFrameTarget(int target)
+        {
+            return false;
+        }
     }
 }

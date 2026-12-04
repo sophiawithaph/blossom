@@ -155,6 +155,8 @@ namespace Blossom.Engine
 
         private void ApplyFrameTarget()
         {
+            // TODO: Handle frame targets in the Application rather than relying
+            // on the window to implement it.
             if (window.HandlesFrameTarget)
                 window.TrySetFrameTarget(FrameTargetOptions.Target);
         }

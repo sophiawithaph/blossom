@@ -32,7 +32,6 @@ namespace Blossom.Sfml
             sfmlRenderWindow = new SFML.Graphics.RenderWindow(mode, Title);
             sfmlRenderWindow.Closed += OnSfmlRenderWindowClosed;
             sfmlRenderWindow.Resized += OnSfmlRenderWindowResized;
-            sfmlRenderWindow.SetFramerateLimit(60); // TODO: Allow the user to set their own framerate limit.
         }
 
         protected override void ImplClose()

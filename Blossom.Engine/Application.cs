@@ -59,7 +59,16 @@ namespace Blossom.Engine
                     break;
 
                 // Calculate delta.
-                internalFrameContext.InternalDelta = (float)frameStopwatch.Elapsed.TotalSeconds;
+                var rawDelta = (float)frameStopwatch.Elapsed.TotalSeconds;
+
+                // Artificially slow the game down if delta becomes too big (the frame takes too long).
+                // This helps prevent big choppy movement and can keep collisions consistent for the current
+                // implementation of this engine.
+                // If the user wants to disable clamped frames they can just set the FrameTargetOptions.Floor to 0.
+                var clampedDelta = Math.Min(rawDelta, FrameTargetOptions.FloorInSeconds);
+                internalFrameContext.InternalDelta = clampedDelta;
+
+                // Restart the stopwatch so we will be able to calculate the delta for the next frame.
                 frameStopwatch.Restart();
 
                 Next(internalFrameContext);

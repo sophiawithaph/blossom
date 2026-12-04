@@ -16,6 +16,7 @@ namespace Blossom.Engine
             set
             {
                 field = value;
+                FloorInSeconds = 1f / value;
                 FloorChangedEventHandler?.Invoke(this, new FrameTargetOptionsFloorChangedEventArgs());
             }
         }
@@ -26,9 +27,13 @@ namespace Blossom.Engine
             set
             {
                 field = value;
+                TargetInSeconds = 1f / value;
                 TargetChangedEventHandler?.Invoke(this, new FrameTargetOptionsTargetChangedEventArgs());
             }
         }
+
+        public float FloorInSeconds { get; private set; }
+        public float TargetInSeconds { get; private set; }
 
         public FrameTargetOptions(int floor, int target)
         {

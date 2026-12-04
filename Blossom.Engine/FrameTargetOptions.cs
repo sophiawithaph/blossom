@@ -1,6 +1,4 @@
-﻿using Blossom.Engine.Drawing;
-
-namespace Blossom.Engine
+﻿namespace Blossom.Engine
 {
     public class FrameTargetOptionsFloorChangedEventArgs : EventArgs;
     public class FrameTargetOptionsTargetChangedEventArgs : EventArgs;

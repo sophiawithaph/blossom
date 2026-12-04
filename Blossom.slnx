@@ -3,7 +3,7 @@
   <Project Path="Blossom.Engine/Blossom.Engine.csproj" />
   <Project Path="Blossom.Sfml/Blossom.Sfml.csproj" />
   <Folder Name="/Samples/">
-    <Project Path="samples/Blossom.Samples.Shapes/Blossom.Samples.Shapes.csproj" />
-    <File Path="samples/Directory.Build.props" />
+    <Project Path="Samples/Blossom.Samples.Shapes/Blossom.Samples.Shapes.csproj" />
+    <File Path="Samples/Directory.Build.props" />
   </Folder>
 </Solution>

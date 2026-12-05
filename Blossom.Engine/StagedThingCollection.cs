@@ -4,36 +4,36 @@ namespace Blossom.Engine;
 
 public class StagedThingCollection : IReadOnlyCollection<Thing>
 {
-    private readonly List<Thing> items = [];
-    private readonly List<Thing> attachItems = [];
-    private readonly List<Thing> detatchItems = [];
+    private readonly List<Thing> mountedItems = [];
+    private readonly List<Thing> mountItems = [];
+    private readonly List<Thing> dismountItems = [];
 
-    public int Count => items.Count;
+    public int Count => mountedItems.Count;
 
-    public void Attach(Thing item)
+    public void Mount(Thing item)
     {
-        attachItems.Add(item);
+        mountItems.Add(item);
     }
 
-    public void Detach(Thing item)
+    public void Dismount(Thing item)
     {
-        detatchItems.Add(item);
+        dismountItems.Add(item);
     }
 
     internal void ApplyStagedChanges()
     {
         // Remove all exclude items.
-        foreach (var detachItem in detatchItems)
-            items.Remove(detachItem);
+        foreach (var dismountItem in dismountItems)
+            mountedItems.Remove(dismountItem);
 
         // Add all include items.
-        items.AddRange(attachItems);
+        mountedItems.AddRange(mountItems);
 
-        detatchItems.Clear();
-        attachItems.Clear();
+        dismountItems.Clear();
+        mountItems.Clear();
     }
 
-    public List<Thing>.Enumerator GetEnumerator() => items.GetEnumerator();
+    public List<Thing>.Enumerator GetEnumerator() => mountedItems.GetEnumerator();
 
     IEnumerator<Thing> IEnumerable<Thing>.GetEnumerator() => GetEnumerator();
 

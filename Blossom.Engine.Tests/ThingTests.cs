@@ -11,7 +11,7 @@ namespace Blossom.Engine.Tests
             var root = new Thing();
             var child = new Thing();
             
-            root.Attach(child);
+            root.Mount(child);
             
             Assert.Single(root.Things);
             Assert.Contains(child, root.Things);
@@ -22,9 +22,9 @@ namespace Blossom.Engine.Tests
         {
             var root = new Thing();
             var child = new Thing();
-            root.Attach(child);
+            root.Mount(child);
 
-            root.Detach(child);
+            root.Dismount(child);
 
             Assert.Empty(root.Things);
         }

@@ -20,7 +20,7 @@ public class StagedThingCollection : IReadOnlyCollection<Thing>
         detatchItems.Add(item);
     }
 
-    public void ApplyStagedChanges()
+    internal void ApplyStagedChanges()
     {
         // Remove all exclude items.
         foreach (var detachItem in detatchItems)

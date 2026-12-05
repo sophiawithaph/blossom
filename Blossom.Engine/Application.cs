@@ -50,6 +50,7 @@ namespace Blossom.Engine
         {
             window.Open();
             ApplyFrameTarget();
+            root.Things.ApplyStagedChanges();
 
             var frameStopwatch = Stopwatch.StartNew();
 

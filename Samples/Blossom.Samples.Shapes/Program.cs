@@ -7,7 +7,6 @@ using Blossom.Sfml;
 var root = new Thing();
 root.Attach(new StaticShapes());
 root.Attach(new BouncingCircle());
-root.Things.ApplyStagedChanges();
 
 var window = new SfmlWindow { Title = "Blossom Samples: Shapes" };
 var application = new Application(root, window, new SfmlKeyboard());

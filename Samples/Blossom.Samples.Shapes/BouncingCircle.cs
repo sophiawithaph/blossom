@@ -8,7 +8,7 @@ namespace Blossom.Samples.Shapes;
 /// A circle that moves at a constant speed and bounces off the screen edges,
 /// to check that frame delta and screen size work.
 /// </summary>
-public class BouncingCircle : Node
+public class BouncingCircle : Thing
 {
     private const float Radius = 30;
 

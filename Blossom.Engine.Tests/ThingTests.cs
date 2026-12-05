@@ -3,38 +3,38 @@ using Blossom.Engine.Tests.Helpers;
 
 namespace Blossom.Engine.Tests
 {
-    public class NodeTests
+    public class ThingTests
     {
         [Fact]
         public void Instance()
         {
-            var root = new Node();
-            var child = new Node();
+            var root = new Thing();
+            var child = new Thing();
             
             root.Spawn(child);
             
-            Assert.Single(root.Children);
-            Assert.Contains(child, root.Children);
+            Assert.Single(root.Things);
+            Assert.Contains(child, root.Things);
         }
 
         [Fact]
         public void Destroy()
         {
-            var root = new Node();
-            var child = new Node();
+            var root = new Thing();
+            var child = new Thing();
             root.Spawn(child);
 
             root.Despawn(child);
 
-            Assert.Empty(root.Children);
+            Assert.Empty(root.Things);
         }
 
-        private class IncrementOnNextNode(Counter counter) : Node
+        private class IncrementOnNextThing(Counter counter) : Thing
         {
             public override void Update(IFrameContext frame) => counter.Increment();
         }
 
-        private class IncrementOnDrawNode(Counter counter) : Node
+        private class IncrementOnDrawThing(Counter counter) : Thing
         {
             public override void Draw(IDrawContext graphics) => counter.Increment();
         }

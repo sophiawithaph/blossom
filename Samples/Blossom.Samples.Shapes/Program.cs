@@ -4,7 +4,7 @@ using Blossom.Sfml;
 
 // Draws a few static shapes and a circle that bounces off the edges of the screen.
 // Close the window or press Escape to quit.
-var root = new Node();
+var root = new Thing();
 root.Spawn(new StaticShapes());
 root.Spawn(new BouncingCircle());
 

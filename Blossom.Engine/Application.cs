@@ -17,10 +17,10 @@ namespace Blossom.Engine
         private readonly IScreen screen;
         private readonly IKeyboard keyboard;
 
-        private readonly Node root;
+        private readonly Thing root;
         private bool shouldQuit = false;
 
-        public Application(Node root, IWindow window, IKeyboard keyboard)
+        public Application(Thing root, IWindow window, IKeyboard keyboard)
         {
             this.root = root;
             this.window = window;
@@ -97,11 +97,11 @@ namespace Blossom.Engine
             manualFrameContext.InternalDelta = delta;
             
             // Handle update.
-            UpdateNodesRecursive(root, manualFrameContext);
+            UpdateThingTree(root, manualFrameContext);
 
             // Handle render.
             window.Clear(Color.Black);
-            DrawNodesRecursive(root);
+            DrawThingTree(root);
             window.Display();
         }
         
@@ -113,11 +113,11 @@ namespace Blossom.Engine
         public void Next(IFrameContext frame)
         {
             // Handle update.
-            UpdateNodesRecursive(root, frame);
+            UpdateThingTree(root, frame);
 
             // Handle render.
             window.Clear(Color.Black);
-            DrawNodesRecursive(root);
+            DrawThingTree(root);
             window.Display();
         }
 
@@ -126,16 +126,29 @@ namespace Blossom.Engine
             shouldQuit = true;
         }
 
-        private static void UpdateNodesRecursive(Node node, IFrameContext frame)
+        /// <summary>
+        /// Use recursion to update the specified Thing and all of it's children.
+        /// </summary>
+        /// <param name="root"></param>
+        /// <param name="frame"></param>
+        private static void UpdateThingTree(Thing root, IFrameContext frame)
         {
-            node.Update(frame);
-            node.Children.ForEach(child => UpdateNodesRecursive(child, frame));
+            root.Update(frame);
+
+            foreach (var child in root.Things)
+                UpdateThingTree(child, frame);
         }
 
-        private void DrawNodesRecursive(Node node)
+        /// <summary>
+        /// Use recursion to draw the specified Thing and all of it's children.
+        /// </summary>
+        /// <param name="thing"></param>
+        private void DrawThingTree(Thing thing)
         {
-            node.Draw(internalDrawContext);
-            node.Children.ForEach(DrawNodesRecursive);
+            thing.Draw(internalDrawContext);
+
+            foreach (var child in root.Things)
+                DrawThingTree(child);
         }
 
         private void OnWindowCloseRequested(object? sender, WindowCloseRequestedEventArgs e)

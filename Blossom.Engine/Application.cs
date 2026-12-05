@@ -98,6 +98,7 @@ namespace Blossom.Engine
             
             // Handle update.
             UpdateThingTree(root, manualFrameContext);
+            root.Things.ApplyStagedChanges();
 
             // Handle render.
             window.Clear(Color.Black);
@@ -147,7 +148,7 @@ namespace Blossom.Engine
         {
             thing.Draw(internalDrawContext);
 
-            foreach (var child in root.Things)
+            foreach (var child in thing.Things)
                 DrawThingTree(child);
         }
 

@@ -17,10 +17,10 @@ namespace Blossom.Engine.Tests
             
             var application = new Application(root, new DummyWindow(), new DummyKeyboard());
             
-            root.Spawn(child1);
-            root.Spawn(child2);
-            child1.Spawn(child3);
-            child2.Spawn(child4);
+            root.Attach(child1);
+            root.Attach(child2);
+            child1.Attach(child3);
+            child2.Attach(child4);
 
             application.Next(0f);
 
@@ -39,10 +39,10 @@ namespace Blossom.Engine.Tests
             
             var application = new Application(root, new DummyWindow(), new DummyKeyboard());
             
-            root.Spawn(child1);
-            root.Spawn(child2);
-            child1.Spawn(child3);
-            child2.Spawn(child4);
+            root.Attach(child1);
+            root.Attach(child2);
+            child1.Attach(child3);
+            child2.Attach(child4);
 
             application.Next(0f);
 

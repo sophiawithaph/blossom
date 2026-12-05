@@ -92,19 +92,11 @@ namespace Blossom.Engine
             manualFrameContext ??= new InternalFrameContext
             {
                 InternalScreen = screen,
-                InternalKeyboard = keyboard
+                InternalKeyboard = keyboard,
+                InternalDelta = delta,
             };
             
-            manualFrameContext.InternalDelta = delta;
-            
-            // Handle update.
-            UpdateThingTree(root, manualFrameContext);
-            root.Things.ApplyStagedChanges();
-
-            // Handle render.
-            window.Clear(Color.Black);
-            DrawThingTree(root);
-            window.Display();
+            Next(manualFrameContext);
         }
         
         /// <summary>
@@ -121,6 +113,9 @@ namespace Blossom.Engine
             window.Clear(Color.Black);
             DrawThingTree(root);
             window.Display();
+
+            // Apply staged changes.
+            root.Things.ApplyStagedChanges();
         }
 
         public void Quit()

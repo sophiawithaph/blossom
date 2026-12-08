@@ -36,6 +36,12 @@ public class BouncingCircle : Thing
             velocityY = -velocityY;
             circle.Top = Math.Clamp(circle.Top, 0, maxTop);
         }
+
+        if (frame.Mouse.IsButtonPressed(Engine.Input.MouseButton.Left))
+            Debug.Info("Left Mouse Button Pressed");
+
+        if (frame.Mouse.IsButtonReleased(Engine.Input.MouseButton.Left))
+            Debug.Info("Left Mouse Button Released");
     }
 
     public override void Draw(IDrawContext graphics) => graphics.Draw(circle);

@@ -8,5 +8,6 @@ namespace Blossom.Engine
         float Delta { get; }
         IScreen Screen { get; }
         IKeyboard Keyboard { get; }
+        IMouse Mouse { get; }
     }
 }

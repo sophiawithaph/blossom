@@ -9,5 +9,6 @@ root.Mount(new StaticShapes());
 root.Mount(new BouncingCircle());
 
 var window = new SfmlWindow { Title = "Blossom Samples: Shapes" };
-var application = new Application(root, window, new SfmlKeyboard());
+
+var application = new Application(root, window, new SfmlKeyboard(), new SfmlMouse(window));
 application.Run();

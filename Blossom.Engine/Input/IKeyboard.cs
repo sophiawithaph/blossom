@@ -2,6 +2,6 @@
 {
     public interface IKeyboard
     {
-        bool IsKeyDown(Key key);
+        bool IsButtonHeld(KeyboardButton button);
     }
 }

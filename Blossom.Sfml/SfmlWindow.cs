@@ -5,7 +5,7 @@ namespace Blossom.Sfml
 {
     public class SfmlWindow : Window
     {
-        private SFML.Graphics.RenderWindow? sfmlRenderWindow;
+        internal SFML.Graphics.RenderWindow? sfmlRenderWindow;
 
         public override string Title
         {
@@ -59,7 +59,6 @@ namespace Blossom.Sfml
             if (sfmlRenderWindow == null)
                 throw new InvalidOperationException();
 
-            sfmlRenderWindow.DispatchEvents();
             sfmlRenderWindow.Display();
         }
 
@@ -164,6 +163,11 @@ namespace Blossom.Sfml
 
             sfmlRenderWindow.SetFramerateLimit((uint)target);
             return true;
+        }
+
+        protected override void ImplPollEvents()
+        {
+            sfmlRenderWindow?.DispatchEvents();
         }
     }
 }

@@ -4,7 +4,7 @@ namespace Blossom.Engine.Tests.Dummies
 {
     public class DummyKeyboard : IKeyboard
     {
-        public bool IsKeyDown(Key key)
+        public bool IsButtonHeld(KeyboardButton key)
         {
             return false;
         }

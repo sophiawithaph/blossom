@@ -74,5 +74,8 @@ namespace Blossom.Engine.Drawing
         {
             return false;
         }
+
+        internal void PollEvents() => ImplPollEvents();
+        protected virtual void ImplPollEvents() { }
     }
 }

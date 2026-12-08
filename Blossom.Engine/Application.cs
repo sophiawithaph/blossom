@@ -13,18 +13,20 @@ namespace Blossom.Engine
         
         private readonly InternalDrawContext internalDrawContext;
 
-        private readonly IWindow window;
+        private readonly Window window;
         private readonly IScreen screen;
         private readonly IKeyboard keyboard;
+        private readonly Mouse mouse;
 
         private readonly Thing root;
         private bool shouldQuit = false;
 
-        public Application(Thing root, IWindow window, IKeyboard keyboard)
+        public Application(Thing root, Window window, IKeyboard keyboard, Mouse mouse)
         {
             this.root = root;
             this.window = window;
             this.keyboard = keyboard;
+            this.mouse = mouse;
             screen = new InternalScreen(window);
 
             internalDrawContext = new InternalDrawContext(window);
@@ -36,6 +38,7 @@ namespace Blossom.Engine
                 InternalDelta = 0f,
                 InternalScreen = screen,
                 InternalKeyboard = keyboard,
+                InternalMouse = mouse,
             };
 
             FrameTargetOptions.FloorChangedEventHandler += OnFrameTargetOptionsFloorChanged;
@@ -93,6 +96,7 @@ namespace Blossom.Engine
             {
                 InternalScreen = screen,
                 InternalKeyboard = keyboard,
+                InternalMouse = mouse,
                 InternalDelta = delta,
             };
             
@@ -106,6 +110,9 @@ namespace Blossom.Engine
         /// </summary>
         public void Next(IFrameContext frame)
         {
+            window.PollEvents();
+            ((IInputDevice)mouse).LockInputState();
+
             // Handle update.
             UpdateThingTree(root, frame);
 
@@ -116,6 +123,8 @@ namespace Blossom.Engine
 
             // Apply staged changes.
             root.Things.ApplyStagedChanges();
+
+            ((IInputDevice)mouse).ReleaseInputState();
         }
 
         public void Quit()

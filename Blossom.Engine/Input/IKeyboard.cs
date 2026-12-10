@@ -1,7 +1,7 @@
 ﻿namespace Blossom.Engine.Input
 {
-    public interface IKeyboard
+    public interface IKeyboard : IButtonInputDevice<KeyboardButton>
     {
-        bool IsButtonHeld(KeyboardButton button);
+
     }
 }

@@ -4,7 +4,18 @@ namespace Blossom.Sfml
 {
     public class SfmlKeyboard : IKeyboard
     {
-        public bool IsButtonHeld(KeyboardButton key) => SFML.Window.Keyboard.IsKeyPressed(Map(key));
+        public bool IsButtonHeld(KeyboardButton key)
+            => SFML.Window.Keyboard.IsKeyPressed(Map(key));
+
+        public bool IsButtonPressed(KeyboardButton button)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool IsButtonReleased(KeyboardButton button)
+        {
+            throw new NotImplementedException();
+        }
 
         private SFML.Window.Keyboard.Key Map(KeyboardButton key)
         {

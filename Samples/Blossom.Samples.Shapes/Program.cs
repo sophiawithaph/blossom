@@ -1,4 +1,5 @@
 using Blossom.Engine;
+using Blossom.Engine.Drawing;
 using Blossom.Samples.Shapes;
 using Blossom.Sfml;
 

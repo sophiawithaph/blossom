@@ -1,6 +1,6 @@
 ﻿namespace Blossom.Engine.Input
 {
-    public class Mouse : IMouse, IInputDevice
+    public class Mouse : IMouse, IInternalInputDevice
     {
         private static readonly int buttonCount = Enum.GetValues<MouseButton>().Length;
 
@@ -40,9 +40,9 @@
             return i;
         }
 
-        void IInputDevice.LockInputState() { }
+        void IInternalInputDevice.LockInputState() { }
 
-        void IInputDevice.ReleaseInputState()
+        void IInternalInputDevice.ReleaseInputState()
         {
             // Clear the single frame inputs.
             Array.Clear(pressed);

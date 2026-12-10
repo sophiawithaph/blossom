@@ -111,7 +111,7 @@ namespace Blossom.Engine
         public void Next(IFrameContext frame)
         {
             window.PollEvents();
-            ((IInputDevice)mouse).LockInputState();
+            ((IInternalInputDevice)mouse).LockInputState();
 
             // Handle update.
             UpdateThingTree(root, frame);
@@ -124,7 +124,7 @@ namespace Blossom.Engine
             // Apply staged changes.
             root.Things.ApplyStagedChanges();
 
-            ((IInputDevice)mouse).ReleaseInputState();
+            ((IInternalInputDevice)mouse).ReleaseInputState();
         }
 
         public void Quit()

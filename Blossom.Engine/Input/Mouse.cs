@@ -4,7 +4,6 @@
     {
         public enum Button
         {
-            Unhandled,
             Left,
             Right,
             Middle,

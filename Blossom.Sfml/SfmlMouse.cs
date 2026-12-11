@@ -41,12 +41,12 @@ namespace Blossom.Sfml
 
         private void OnSfmlRenderWindowMouseButtonPressed(object? sender, SFML.Window.MouseButtonEventArgs e)
         {
-            if (TryMap(e.Button, out var b)) SetButtonPressed(b);
+            if (Map(e.Button) is Button button) SetButtonPressed(button);
         }
 
         private void OnSfmlRenderWindowMouseButtonReleased(object? sender, SFML.Window.MouseButtonEventArgs e)
         {
-            if (TryMap(e.Button, out var b)) SetButtonReleased(b);
+            if (Map(e.Button) is Button button) SetButtonReleased(button);
         }
 
         private void OnSfmlRenderWindowMouseMoved(object? sender, SFML.Window.MouseMoveEventArgs e)
@@ -61,20 +61,12 @@ namespace Blossom.Sfml
                 RecordScrollChanged(e.Delta);
         }
 
-        private static bool TryMap(SFML.Window.Mouse.Button sfml, out Button button)
+        private static Button? Map(SFML.Window.Mouse.Button sfml) => sfml switch
         {
-            button = sfml switch
-            {
-                SFML.Window.Mouse.Button.Left => Button.Left,
-                SFML.Window.Mouse.Button.Right => Button.Right,
-                SFML.Window.Mouse.Button.Middle => Button.Middle,
-                _ => Button.Unhandled,
-            };
-
-            if (button == Button.Unhandled)
-                return false;
-            else
-                return true;
-        }
+            SFML.Window.Mouse.Button.Left => Button.Left,
+            SFML.Window.Mouse.Button.Right => Button.Right,
+            SFML.Window.Mouse.Button.Middle => Button.Middle,
+            _ => null,
+        };
     }
 }

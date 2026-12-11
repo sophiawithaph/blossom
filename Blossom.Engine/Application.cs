@@ -6,6 +6,8 @@ namespace Blossom.Engine
 {
     public class Application
     {
+        // Provide options for the application grouped under clearly named options
+        // classes.
         public FrameTargetOptions FrameTargetOptions { get; set; } = new(30, 60);
 
         private readonly InternalFrameContext internalFrameContext;
@@ -107,8 +109,8 @@ namespace Blossom.Engine
         
         /// <summary>
         /// Trigger a manual step to the next frame.
-        /// You would normally only do this when implementing a fully custom game loop
-        /// instead of using Application.Run.
+        /// You would normally only do this when implementing a fully custom game
+        /// loop instead of using Application.Run.
         /// </summary>
         public void Next(IFrameContext frame)
         {

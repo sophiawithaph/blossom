@@ -10,12 +10,10 @@
             Middle,
         }
 
-        // Written by events (between frames).
         public Vec Position { get; private set; }
         public Vec Movement { get; private set; }
         public float Scroll { get; private set; }
 
-        // Written by events (between frames).
         private Vec pendingPosition;
         private float pendingScroll;
         private bool hasPosition;

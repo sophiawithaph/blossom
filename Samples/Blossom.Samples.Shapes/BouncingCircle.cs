@@ -13,29 +13,35 @@ public class BouncingCircle : Thing
 {
     private const float Radius = 30;
 
-    private readonly CircleDrawable circle = new(100, 300, Radius, Color.White);
+    private readonly CircleDrawable circle = new()
+    {
+        Position = new(100, 300),
+        Radius = Radius,
+        Color = Color.White,
+    };
+
     private float velocityX = 240; // Pixels per second.
     private float velocityY = 180;
 
     public override void Update(IFrameContext frame)
     {
-        circle.Left += velocityX * frame.Delta;
-        circle.Top += velocityY * frame.Delta;
+        circle.Position += Vec.Right * velocityX * frame.Delta;
+        circle.Position += Vec.Down * velocityY * frame.Delta;
 
         // Left and Top are the top-left corner of the circle's bounding box.
         var maxLeft = frame.Screen.Width - Radius * 2;
         var maxTop = frame.Screen.Height - Radius * 2;
 
-        if (circle.Left < 0 || circle.Left > maxLeft)
+        if (circle.Position.Horizontal < 0 || circle.Position.Horizontal > maxLeft)
         {
             velocityX = -velocityX;
-            circle.Left = Math.Clamp(circle.Left, 0, maxLeft);
+            circle.Position = new (Math.Clamp(circle.Position.Horizontal, 0, maxLeft), circle.Position.Vertical);
         }
 
-        if (circle.Top < 0 || circle.Top > maxTop)
+        if (circle.Position.Vertical < 0 || circle.Position.Vertical > maxTop)
         {
             velocityY = -velocityY;
-            circle.Top = Math.Clamp(circle.Top, 0, maxTop);
+            circle.Position = new(circle.Position.Horizontal, Math.Clamp(circle.Position.Vertical, 0, maxTop));
         }
 
         if (frame.Keyboard.IsButtonPressed(Keyboard.Button.A))

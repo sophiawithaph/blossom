@@ -2,11 +2,9 @@
 
 namespace Blossom.Engine.Drawing.Drawables
 {
-    public class CircleDrawable(float left, float top, float radius, Color color)
+    public class CircleDrawable : Drawable
     {
-        public float Left { get; set; } = left;
-        public float Top { get; set; } = top;
-        public float Radius { get; set; } = radius;
-        public Color Color { get; set; } = color;
+        public float Radius { get; set; } = 8f;
+        public Color Color { get; set; } = Color.White;
     }
 }

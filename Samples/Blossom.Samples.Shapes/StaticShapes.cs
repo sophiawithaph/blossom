@@ -9,9 +9,26 @@ namespace Blossom.Samples.Shapes;
 /// </summary>
 public class StaticShapes : Thing
 {
-    private readonly RectangleDrawable redRectangle = new(50, 50, 200, 100, Color.Red);
-    private readonly RectangleDrawable translucentRectangle = new(150, 100, 200, 100, new Color(0, 0, 255, 128));
-    private readonly CircleDrawable greenCircle = new(500, 60, 80, Color.Green);
+    private readonly RectangleDrawable redRectangle = new()
+    {
+        Position = new(50, 50),
+        Size = new Vec(200, 100),
+        Color = Color.Red,
+    };
+
+    private readonly RectangleDrawable translucentRectangle = new()
+    {
+        Position = new(150, 100),
+        Size = new Vec(200, 100),
+        Color = new(0, 0, 255, 128)
+    };
+
+    private readonly CircleDrawable greenCircle = new()
+    {
+        Position = new(500, 60),
+        Radius = 80,
+        Color = Color.Green,
+    };
 
     public override void Draw(IDrawContext graphics)
     {

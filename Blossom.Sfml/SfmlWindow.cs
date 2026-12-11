@@ -69,7 +69,7 @@ namespace Blossom.Sfml
 
             var sfmlCircle = new SFML.Graphics.CircleShape
             {
-                Position = new SFML.System.Vector2f(circle.Left, circle.Top),
+                Position = new SFML.System.Vector2f(circle.Position.Horizontal, circle.Position.Vertical),
                 Radius = circle.Radius,
                 FillColor = new SFML.Graphics.Color(circle.Color.R, circle.Color.G, circle.Color.B, circle.Color.A),
             };
@@ -84,8 +84,8 @@ namespace Blossom.Sfml
 
             var sfmlRectangle = new SFML.Graphics.RectangleShape
             {
-                Position = new SFML.System.Vector2f(rectangle.Left, rectangle.Top),
-                Size = new SFML.System.Vector2f(rectangle.Width, rectangle.Height),
+                Position = new SFML.System.Vector2f(rectangle.Position.Horizontal, rectangle.Position.Vertical),
+                Size = new SFML.System.Vector2f(rectangle.Size.Horizontal, rectangle.Size.Vertical),
                 FillColor = new SFML.Graphics.Color(rectangle.Color.R, rectangle.Color.G, rectangle.Color.B, rectangle.Color.A),
             };
 
@@ -108,7 +108,7 @@ namespace Blossom.Sfml
             var sfmlTexture = new SFML.Graphics.Texture(sprite.Texture.Filename);
             var sfmlSprite = new SFML.Graphics.Sprite(sfmlTexture)
             {
-                Position = new SFML.System.Vector2f(sprite.Left, sprite.Top),
+                Position = new SFML.System.Vector2f(sprite.Position.Horizontal, sprite.Position.Vertical),
                 Color = new SFML.Graphics.Color(sprite.Tint.R, sprite.Tint.G, sprite.Tint.B, sprite.Tint.A),
             };
 

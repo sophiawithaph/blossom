@@ -1,3 +1,4 @@
+using Blossom.Engine;
 using Blossom.Engine.Input;
 
 namespace Blossom.Sfml
@@ -22,6 +23,8 @@ namespace Blossom.Sfml
 
             sfmlRenderWindow.MouseButtonPressed += OnSfmlRenderWindowMouseButtonPressed;
             sfmlRenderWindow.MouseButtonReleased += OnSfmlRenderWindowMouseButtonReleased;
+            sfmlRenderWindow.MouseMoved += OnSfmlRenderWindowMouseMoved;
+            sfmlRenderWindow.MouseWheelScrolled += OnSfmlRenderWindowMouseWheelScrolled;
         }
 
         private void OnWindowClosed(object? sender, Engine.Drawing.WindowClosedEventArgs e)
@@ -31,6 +34,8 @@ namespace Blossom.Sfml
 
             sfmlRenderWindow.MouseButtonPressed -= OnSfmlRenderWindowMouseButtonPressed;
             sfmlRenderWindow.MouseButtonReleased -= OnSfmlRenderWindowMouseButtonReleased;
+            sfmlRenderWindow.MouseMoved -= OnSfmlRenderWindowMouseMoved;
+            sfmlRenderWindow.MouseWheelScrolled -= OnSfmlRenderWindowMouseWheelScrolled;
             sfmlRenderWindow = null;
         }
 
@@ -42,6 +47,18 @@ namespace Blossom.Sfml
         private void OnSfmlRenderWindowMouseButtonReleased(object? sender, SFML.Window.MouseButtonEventArgs e)
         {
             if (TryMap(e.Button, out var b)) SetButtonReleased(b);
+        }
+
+        private void OnSfmlRenderWindowMouseMoved(object? sender, SFML.Window.MouseMoveEventArgs e)
+        {
+            var newPosition = new Vec(e.Position.X, e.Position.Y);
+            RecordPositionChanged(newPosition);
+        }
+
+        private void OnSfmlRenderWindowMouseWheelScrolled(object? sender, SFML.Window.MouseWheelScrollEventArgs e)
+        {
+            if (e.Wheel == SFML.Window.Mouse.Wheel.Vertical)
+                RecordScrollChanged(e.Delta);
         }
 
         private static bool TryMap(SFML.Window.Mouse.Button sfml, out MouseButton button)

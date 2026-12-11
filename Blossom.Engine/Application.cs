@@ -97,8 +97,10 @@ namespace Blossom.Engine
                 InternalScreen = screen,
                 InternalKeyboard = keyboard,
                 InternalMouse = mouse,
-                InternalDelta = delta,
             };
+
+            // We have to update the delta for every new manual frame.
+            manualFrameContext.InternalDelta = delta;
             
             Next(manualFrameContext);
         }

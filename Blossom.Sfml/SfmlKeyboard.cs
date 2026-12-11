@@ -21,6 +21,7 @@ namespace Blossom.Sfml
             sfmlRenderWindow = window.sfmlRenderWindow
                 ?? throw new InvalidOperationException();
 
+            sfmlRenderWindow.SetKeyRepeatEnabled(false);
             sfmlRenderWindow.KeyPressed += OnSfmlRenderWindowKeyPressed;
             sfmlRenderWindow.KeyReleased += OnSfmlRenderWindowKeyReleased;
         }

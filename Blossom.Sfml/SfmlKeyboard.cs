@@ -25,12 +25,12 @@ namespace Blossom.Sfml
             sfmlRenderWindow.KeyReleased += OnSfmlRenderWindowKeyReleased;
         }
 
-        private void OnSfmlRenderWindowKeyReleased(object? sender, SFML.Window.KeyEventArgs e)
+        private void OnSfmlRenderWindowKeyPressed(object? sender, SFML.Window.KeyEventArgs e)
         {
             if (TryMap(e.Code, out var b)) SetButtonPressed(b);
         }
 
-        private void OnSfmlRenderWindowKeyPressed(object? sender, SFML.Window.KeyEventArgs e)
+        private void OnSfmlRenderWindowKeyReleased(object? sender, SFML.Window.KeyEventArgs e)
         {
             if (TryMap(e.Code, out var b)) SetButtonReleased(b);
         }

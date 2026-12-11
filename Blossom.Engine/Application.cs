@@ -17,13 +17,15 @@ namespace Blossom.Engine
 
         private readonly Window window;
         private readonly IScreen screen;
-        private readonly IKeyboard keyboard;
+
         private readonly Mouse mouse;
+        private readonly Keyboard keyboard;
+        private readonly IInternalInputDevice[] internalInputDevices;
 
         private readonly Thing root;
         private bool shouldQuit = false;
 
-        public Application(Thing root, Window window, IKeyboard keyboard, Mouse mouse)
+        public Application(Thing root, Window window, Keyboard keyboard, Mouse mouse)
         {
             this.root = root;
             this.window = window;
@@ -42,6 +44,9 @@ namespace Blossom.Engine
                 InternalKeyboard = keyboard,
                 InternalMouse = mouse,
             };
+
+            // Register the input devices.
+            internalInputDevices = [mouse, keyboard];
 
             FrameTargetOptions.FloorChangedEventHandler += OnFrameTargetOptionsFloorChanged;
             FrameTargetOptions.TargetChangedEventHandler += OnFrameTargetOptionsTargetChanged;
@@ -115,7 +120,7 @@ namespace Blossom.Engine
         public void Next(IFrameContext frame)
         {
             window.PollEvents();
-            ((IInternalInputDevice)mouse).LockInputState();
+            LockInputState();
 
             // Handle update.
             UpdateThingTree(root, frame);
@@ -128,7 +133,7 @@ namespace Blossom.Engine
             // Apply staged changes.
             root.Things.ApplyStagedChanges();
 
-            ((IInternalInputDevice)mouse).ReleaseInputState();
+            ReleaseInputState();
         }
 
         public void Quit()
@@ -182,6 +187,18 @@ namespace Blossom.Engine
             // on the window to implement it.
             if (window.HandlesFrameTarget)
                 window.TrySetFrameTarget(FrameTargetOptions.Target);
+        }
+
+        private void LockInputState()
+        {
+            foreach (var internalInputDevice in internalInputDevices)
+                internalInputDevice.LockInputState();
+        }
+
+        private void ReleaseInputState()
+        {
+            foreach (var internalInputDevice in internalInputDevices)
+                internalInputDevice.ReleaseInputState();
         }
     }
 }

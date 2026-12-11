@@ -61,23 +61,20 @@ namespace Blossom.Sfml
                 RecordScrollChanged(e.Delta);
         }
 
-        private static bool TryMap(SFML.Window.Mouse.Button sfml, out MouseButton button)
+        private static bool TryMap(SFML.Window.Mouse.Button sfml, out Button button)
         {
-            switch (sfml)
+            button = sfml switch
             {
-                case
-                    SFML.Window.Mouse.Button.Left: button = MouseButton.Left;
-                    return true;
-                case
-                    SFML.Window.Mouse.Button.Right: button = MouseButton.Right;
-                    return true;
-                case
-                    SFML.Window.Mouse.Button.Middle: button = MouseButton.Middle;
-                    return true;
-                default:
-                    button = default;
-                    return false;
-            }
+                SFML.Window.Mouse.Button.Left => Button.Left,
+                SFML.Window.Mouse.Button.Right => Button.Right,
+                SFML.Window.Mouse.Button.Middle => Button.Middle,
+                _ => Button.Unhandled,
+            };
+
+            if (button == Button.Unhandled)
+                return false;
+            else
+                return true;
         }
     }
 }

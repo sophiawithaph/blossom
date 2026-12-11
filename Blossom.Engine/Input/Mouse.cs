@@ -1,7 +1,15 @@
 ﻿namespace Blossom.Engine.Input
 {
-    public class Mouse : IMouse, IInternalInputDevice
+    public class Mouse : IInternalInputDevice
     {
+        public enum Button
+        {
+            Unhandled,
+            Left,
+            Right,
+            Middle,
+        }
+
         // Written by events (between frames).
         public Vec Position { get; private set; }
         public Vec Movement { get; private set; }
@@ -12,22 +20,22 @@
         private float pendingScroll;
         private bool hasPosition;
 
-        private static readonly int buttonCount = Enum.GetValues<MouseButton>().Length;
+        private static readonly int buttonCount = Enum.GetValues<Button>().Length;
         private readonly bool[] held = new bool[buttonCount];
         private readonly bool[] pressed = new bool[buttonCount];
         private readonly bool[] released = new bool[buttonCount];
 
-        public bool IsButtonHeld(MouseButton button) => held[Index(button)];
-        public bool IsButtonPressed(MouseButton button) => pressed[Index(button)];
-        public bool IsButtonReleased(MouseButton button) => released[Index(button)];
+        public bool IsButtonHeld(Button button) => held[Index(button)];
+        public bool IsButtonPressed(Button button) => pressed[Index(button)];
+        public bool IsButtonReleased(Button button) => released[Index(button)];
 
-        protected void SetButtonPressed(MouseButton button)
+        protected void SetButtonPressed(Button button)
         {
             held[(int)button] = true;
             pressed[(int)button] = true;
         }
 
-        protected void SetButtonReleased(MouseButton button)
+        protected void SetButtonReleased(Button button)
         {
             held[(int)button] = false;
             released[(int)button] = true;
@@ -50,7 +58,7 @@
             }
         }
 
-        private static int Index(MouseButton button)
+        private static int Index(Button button)
         {
             var i = (int)button;
 

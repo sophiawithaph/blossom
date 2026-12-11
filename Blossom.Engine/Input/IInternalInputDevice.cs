@@ -2,7 +2,7 @@ namespace Blossom.Engine.Input
 {
     internal interface IInternalInputDevice
     {
-        void LockInputState();
-        void ReleaseInputState();
+        internal abstract void LockInputState();
+        internal abstract void ReleaseInputState();
     }
 }

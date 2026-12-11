@@ -1,5 +1,4 @@
 using Blossom.Engine;
-using Blossom.Engine.Drawing;
 using Blossom.Samples.Shapes;
 using Blossom.Sfml;
 
@@ -11,5 +10,5 @@ root.Mount(new BouncingCircle());
 
 var window = new SfmlWindow { Title = "Blossom Samples: Shapes" };
 
-var application = new Application(root, window, new SfmlKeyboard(), new SfmlMouse(window));
+var application = new Application(root, window, new SfmlKeyboard(window), new SfmlMouse(window));
 application.Run();

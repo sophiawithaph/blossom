@@ -1,6 +1,7 @@
 using Blossom.Engine;
 using Blossom.Engine.Drawing;
 using Blossom.Engine.Drawing.Drawables;
+using Blossom.Engine.Input;
 
 namespace Blossom.Samples.Shapes;
 
@@ -36,6 +37,12 @@ public class BouncingCircle : Thing
             velocityY = -velocityY;
             circle.Top = Math.Clamp(circle.Top, 0, maxTop);
         }
+
+        if (frame.Keyboard.IsButtonPressed(Keyboard.Button.A))
+            Debug.Info("A key was pressed");
+
+        if (frame.Mouse.IsButtonPressed(Mouse.Button.Left))
+            Debug.Info("Left click was pressed");
     }
 
     public override void Draw(IDrawContext graphics) => graphics.Draw(circle);

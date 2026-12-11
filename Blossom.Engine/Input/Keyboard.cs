@@ -16,16 +16,34 @@
         public bool IsButtonPressed(Button button) => pressed[Index(button)];
         public bool IsButtonReleased(Button button) => released[Index(button)];
 
+        /// <summary>
+        /// Record that a button went down. A press for a button that is already held
+        /// is ignored, so OS key repeat can never report the button as pressed again.
+        /// </summary>
         protected void SetButtonPressed(Button button)
         {
-            held[(int)button] = true;
-            pressed[(int)button] = true;
+            var i = Index(button);
+
+            if (held[i])
+                return;
+
+            held[i] = true;
+            pressed[i] = true;
         }
 
+        /// <summary>
+        /// Record that a button went up. A release for a button that is not held is
+        /// ignored, e.g. a key that was already down before the window had focus.
+        /// </summary>
         protected void SetButtonReleased(Button button)
         {
-            held[(int)button] = false;
-            released[(int)button] = true;
+            var i = Index(button);
+
+            if (!held[i])
+                return;
+
+            held[i] = false;
+            released[i] = true;
         }
 
         private static int Index(Button button)

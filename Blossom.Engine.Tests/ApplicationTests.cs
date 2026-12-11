@@ -15,7 +15,7 @@ namespace Blossom.Engine.Tests
             var child3 = new IncrementOnNextNode(counter);
             var child4 = new IncrementOnNextNode(counter);
             
-            var application = new Application(root, new DummyWindow(), new DummyKeyboard());
+            var application = new Application(root, new DummyWindow(), new DummyKeyboard(), new DummyMouse());
             
             root.Mount(child1);
             root.Mount(child2);
@@ -37,7 +37,7 @@ namespace Blossom.Engine.Tests
             var child3 = new IncrementOnDrawNode(counter);
             var child4 = new IncrementOnDrawNode(counter);
             
-            var application = new Application(root, new DummyWindow(), new DummyKeyboard());
+            var application = new Application(root, new DummyWindow(), new DummyKeyboard(), new DummyMouse());
             
             root.Mount(child1);
             root.Mount(child2);
